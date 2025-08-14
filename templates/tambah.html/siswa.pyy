@@ -1,0 +1,57 @@
+import sqlite3
+
+conn = sqlite3.connect('data_siswa.db')
+cursor = conn.cursor()
+
+cursor.execute('''
+    CREATE TABLE IF NOT EXISTS siswa (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nama TEXT,
+        umur INTEGER
+    )
+''')
+conn.commit()
+
+def tambah_siswa():
+    nama = input("Masukkan nama siswa: ")
+    umur = input("Masukkan umur siswa: ")
+    cursor.execute("INSERT INTO siswa (nama, umur) VALUES (?, ?)", (nama, umur))
+    conn.commit()
+    print("✅ Data berhasil ditambahkan!\n")
+
+def lihat_siswa():
+    cursor.execute("SELECT * FROM siswa")
+    data = cursor.fetchall()
+    print("\n📋 Daftar Siswa:")
+    for row in data:
+        print(f"ID: {row[0]} | Nama: {row[1]} | Umur: {row[2]}")
+    print()
+
+def hapus_siswa():
+    id_siswa = input("Masukkan ID siswa yang mau dihapus: ")
+    cursor.execute("DELETE FROM siswa WHERE id = ?", (id_siswa,))
+    conn.commit()
+    print("🗑️ Data berhasil dihapus!\n")
+
+while True:
+    print("==== Menu Data Siswa ====")
+    print("1. Tambah Siswa")
+    print("2. Lihat Data Siswa")
+    print("3. Hapus Siswa")
+    print("4. Keluar")
+    
+    pilihan = input("Pilih menu (1-4): ")
+
+    if pilihan == "1":
+        tambah_siswa()
+    elif pilihan == "2":
+        lihat_siswa()
+    elif pilihan == "3":
+        hapus_siswa()
+    elif pilihan == "4":
+        print("Sampai jumpa!")
+        break
+    else:
+        print("⚠️ Pilihan tidak valid. Coba lagi.\n")
+
+conn.close()
